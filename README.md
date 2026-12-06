@@ -8,12 +8,11 @@ Studi kasus otomasi pengujian untuk situs latihan [automationexercise.com](https
 
 | Metrik | Hasil |
 |---|---|
-| Jumlah eksekusi test | 20 (4 API + 8 skenario web x 2 browser) |
-| Pass rate lokal | 60/60 pada run 3x pengulangan (20 test x 3) |
+| Jumlah test | 20 eksekusi dasar (4 API + 8 skenario web x 2 browser) |
+| Pass rate lokal | 60/60 pada run 3x pengulangan |
 | Waktu eksekusi lokal | 3,0 menit (2 worker, 60 eksekusi) |
+| Pipeline CI (GitHub Actions) | Status terbaru ditampilkan oleh badge di atas |
 | Test yang kadang gagal (3x run beruntun) | Awal: 4 dari 60 (6,7%), semuanya karena situs overload (terbukti dari trace); setelah perbaikan: 0 dari 60 |
-| Pipeline CI (GitHub Actions) | Lulus, durasi 3 menit 20 detik |
-| Test yang kadang gagal (3x run beruntun) | Awal: 4 dari 60 (6,7%), semuanya karena situs overload (terbukti dari trace); setelah perbaikan: [isi] dari 60 |
 | Bug terdokumentasi | 1 (lihat [docs/bug-reports.md](docs/bug-reports.md)) |
 
 ## Cakupan
@@ -55,7 +54,7 @@ Hanya alur smoke: `npm run test:smoke`. Hanya API: `npm run test:api`.
 
 ## CI
 
-Pipeline GitHub Actions berjalan saat push, pull request, dan terjadwal setiap hari. Laporan HTML Playwright tersedia sebagai artifact pada tiap run.
+Pipeline GitHub Actions berjalan saat push, pull request, dan terjadwal setiap hari. Di CI, test dijalankan dengan 1 worker dan retry hingga 2 kali untuk mengurangi beban pada situs publik (lihat Keputusan 7 di [docs/DECISIONS.md](docs/DECISIONS.md)). Laporan HTML Playwright tersedia sebagai artifact pada tiap run.
 
 ## Prinsip desain test
 
@@ -68,14 +67,20 @@ Alasan di balik tiap keputusan teknis (pilihan, alasan, dan trade-off) ada di [d
 
 ## Temuan
 
-[Ringkas 1 sampai 3 temuan terbaik dan tautkan ke docs/bug-reports.md. Contoh yang sudah terverifikasi: endpoint API mengembalikan HTTP 200 untuk metode yang tidak didukung, dengan kode error hanya di body (BUG-01).]
+- **BUG-01 (Low):** endpoint `POST /api/productsList` mengembalikan HTTP 200 dengan `responseCode: 405` di body, bukan HTTP 405. Detail dan langkah reproduksi ada di [docs/bug-reports.md](docs/bug-reports.md).
+- **Catatan stabilitas (bukan bug test):** pada run awal 3x pengulangan, 4 dari 60 eksekusi gagal. Trace dan screenshot dari keempatnya menampilkan halaman "This website is under heavy load (queue full)" dari situs. Penanganannya (batas worker, retry, timeout aksi) dan hasil ukur ulangnya dicatat di Keputusan 7.
 
 ## Proses pengerjaan
 
-Project ini saya kerjakan dengan bantuan AI (Claude) sebagai pendamping belajar. [Tulis dengan jujur dan spesifik: bagian apa yang dibantu AI, dan apa yang kamu kerjakan sendiri, misalnya menjalankan dan memverifikasi seluruh test, menyesuaikan selector, menemukan dan mereproduksi bug secara manual, serta menulis keputusan teknis.]
+Project ini saya kerjakan dengan bantuan AI (Claude) sebagai pendamping belajar.
+
+**Dibantu AI:** rancangan struktur project, contoh kode awal (page object, fixture, dan spec), serta draf dokumen QA (test plan, test case, dan format bug report).
+
+**Saya kerjakan sendiri:** menyiapkan repository dan pipeline CI di GitHub; menjalankan dan memverifikasi seluruh test secara lokal dan di CI; mereproduksi dan mendokumentasikan BUG-01 dari hasil run sendiri; menganalisis kegagalan pada run pengulangan lewat Playwright trace dan screenshot sampai terbukti penyebabnya halaman overload dari situs; lalu memperbaiki konfigurasi dan mengukur ulang hasilnya.
 
 ## Pengembangan berikutnya
 
+- Mengotomasi skenario yang belum tercakup (TC-13 sampai TC-16): email sudah terdaftar, field wajib kosong, kuantitas dan total keranjang, hapus produk
 - Pengujian aksesibilitas
 - Visual regression
 - Data-driven test untuk form registrasi
