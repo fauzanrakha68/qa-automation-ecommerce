@@ -68,7 +68,7 @@ Pemetaan lengkap skenario ada di `docs/test-cases.md`.
 | Situs publik bisa berubah tanpa pemberitahuan | Test gagal bukan karena bug | Locator berbasis `data-qa`; assertion berbasis data dinamis |
 | Iklan menutupi elemen | Test gagal acak | Blokir request iklan bila terjadi; retry di CI |
 | Data bersama dengan pengguna lain | Bentrok data | Email unik per test; akun dibersihkan setelah test |
-| Situs lambat atau tidak tersedia | Test timeout | Timeout dan retry di konfigurasi; jalankan ulang untuk memastikan |
+| Situs lambat atau tidak tersedia | Test timeout | Worker dibatasi, retry, dan timeout aksi 10 detik; risiko ini terbukti terjadi (lihat Keputusan 7) |
 | API tidak mengikuti praktik HTTP standar | Assertion berdasarkan HTTP status tidak berlaku | Assertion pada body dan dicatat di bug report (lihat BUG-01) |
 
 ## 7. Kriteria

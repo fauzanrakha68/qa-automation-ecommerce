@@ -9,11 +9,12 @@ Studi kasus otomasi pengujian untuk situs latihan [automationexercise.com](https
 | Metrik | Hasil |
 |---|---|
 | Jumlah eksekusi test | 20 (4 API + 8 skenario web x 2 browser) |
-| Pass rate lokal | 20/20 |
-| Waktu eksekusi lokal | 41,3 detik (6 workers) |
-| Pipeline CI (GitHub Actions) | Lulus, durasi [isi dari tab Actions] |
-| Test yang kadang gagal (3x run beruntun) | [isi dari --repeat-each=3] |
-| Bug terdokumentasi | [jumlah] (lihat [docs/bug-reports.md](docs/bug-reports.md)) |
+| Pass rate lokal | 60/60 pada run 3x pengulangan (20 test x 3) |
+| Waktu eksekusi lokal | 3,0 menit (2 worker, 60 eksekusi) |
+| Test yang kadang gagal (3x run beruntun) | Awal: 4 dari 60 (6,7%), semuanya karena situs overload (terbukti dari trace); setelah perbaikan: 0 dari 60 |
+| Pipeline CI (GitHub Actions) | Lulus, durasi 3 menit 20 detik |
+| Test yang kadang gagal (3x run beruntun) | Awal: 4 dari 60 (6,7%), semuanya karena situs overload (terbukti dari trace); setelah perbaikan: [isi] dari 60 |
+| Bug terdokumentasi | 1 (lihat [docs/bug-reports.md](docs/bug-reports.md)) |
 
 ## Cakupan
 
@@ -75,4 +76,6 @@ Project ini saya kerjakan dengan bantuan AI (Claude) sebagai pendamping belajar.
 
 ## Pengembangan berikutnya
 
-pengujian aksesibilitas, visual regression, atau data-driven test untuk form registrasi.
+- Pengujian aksesibilitas
+- Visual regression
+- Data-driven test untuk form registrasi

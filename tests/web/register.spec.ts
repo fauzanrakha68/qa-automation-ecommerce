@@ -5,6 +5,7 @@ import { buildUser, User } from '../../utils/test-data';
 let user: User;
 
 test.afterEach(async ({ request }) => {
+  if (!user) return;
   await request.delete('/api/deleteAccount', { form: { email: user.email, password: user.password } });
 });
 
