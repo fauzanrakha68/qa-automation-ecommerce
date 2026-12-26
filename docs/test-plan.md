@@ -55,9 +55,9 @@ Prinsip yang dipakai:
 
 | Lapisan | Jumlah skenario | Eksekusi |
 |---|---|---|
-| API | 4 | 1 project (tanpa browser) |
-| Web | 8 | Chromium dan Firefox |
-| Total eksekusi | 20 | |
+| API | 9 | 1 project (tanpa browser) |
+| Web | 12 | Chromium dan Firefox |
+| Total eksekusi | 33 | |
 
 Pemetaan lengkap skenario ada di `docs/test-cases.md`.
 
