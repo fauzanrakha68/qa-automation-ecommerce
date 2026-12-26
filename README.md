@@ -22,7 +22,7 @@ Rincian skenario ada di [docs/test-cases.md](docs/test-cases.md) dan rencana pen
 
 ## Teknologi
 
-Playwright, TypeScript, GitHub Actions. Pola yang dipakai: Page Object Model, fixture, dan data test dinamis.
+Playwright, TypeScript, Postman/Newman, GitHub Actions. Pola yang dipakai: Page Object Model, fixture, dan data test dinamis.
 
 ## Struktur proyek
 
@@ -48,6 +48,7 @@ npm ci
 npx playwright install
 npx playwright test
 npx playwright show-report
+npm run test:postman
 ```
 
 Hanya alur smoke: `npm run test:smoke`. Hanya API: `npm run test:api`.

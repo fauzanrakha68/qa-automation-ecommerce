@@ -18,3 +18,8 @@
 | TC-14 | Registrasi | Submit signup dengan field wajib kosong | Form tidak terkirim | regression | register-negative.spec.ts | Lulus |
 | TC-15 | Keranjang | Tambah produk dengan kuantitas 3 | Total sama dengan harga dikali kuantitas | regression | cart.spec.ts | Lulus |
 | TC-16 | Keranjang | Hapus produk dari keranjang | Baris produk hilang | regression | cart.spec.ts | Lulus |
+| TC-17 | API | verifyLogin akun valid | responseCode 200 | regression | account.api.spec.ts | Lulus |
+| TC-18 | API | verifyLogin tanpa email | responseCode 400 | regression | account.api.spec.ts | Lulus |
+| TC-19 | API | getUserDetailByEmail | Data sesuai akun yang dibuat | regression | account.api.spec.ts | Lulus |
+| TC-20 | API | searchProduct tanpa parameter | responseCode 400 | regression | account.api.spec.ts | Lulus |
+| TC-21 | API | updateAccount | Nama akun berubah | regression | account.api.spec.ts | Lulus |
