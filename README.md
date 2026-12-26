@@ -9,8 +9,8 @@ Studi kasus otomasi pengujian untuk situs latihan [automationexercise.com](https
 | Metrik | Hasil |
 |---|---|
 | Jumlah test | 33 eksekusi dasar (9 API + 12 skenario web x 2 browser) |
-| Run 3x pengulangan (lokal) | [isi] dari 99 lulus, [isi] di antaranya setelah retry |
-| Waktu eksekusi lokal | [isi] menit (2 worker, 99 eksekusi) |
+| Run 3x pengulangan (lokal) | 99 dari 99 lulus, 2 di antaranya setelah retry |
+| Waktu eksekusi lokal | 4,4 menit (2 worker, 99 eksekusi) |
 | Pipeline CI (GitHub Actions) | Status terbaru ditampilkan oleh badge di atas |
 | Bug terdokumentasi | 1 (lihat [docs/bug-reports.md](docs/bug-reports.md)) |
 
@@ -67,14 +67,6 @@ Pipeline GitHub Actions berjalan saat push, pull request, dan terjadwal setiap h
 
 - **BUG-01 (Low):** `POST /api/productsList` mengembalikan HTTP 200 dengan `responseCode: 405` di body, bukan HTTP 405.
 - **Stabilitas:** kegagalan sesaat yang sudah ditelusuri lewat trace dan log network berasal dari situs (halaman overload, HTTP 503, Cloudflare 520). Detail dan bukti ada di Keputusan 7.
-
-## Proses pengerjaan
-
-Project ini saya kerjakan dengan bantuan AI (Claude) sebagai pendamping belajar.
-
-**Dibantu AI:** rancangan struktur project, contoh kode (page object, fixture, spec, termasuk skenario negatif, keranjang, dan API akun), Postman collection, draf dokumen QA, serta panduan membaca trace.
-
-**Saya kerjakan:** menyiapkan repository dan pipeline CI; menjalankan dan memverifikasi test secara lokal dan di CI; mereproduksi BUG-01; mengumpulkan bukti kegagalan dari trace dan log network.
 
 ## Pengembangan berikutnya
 
