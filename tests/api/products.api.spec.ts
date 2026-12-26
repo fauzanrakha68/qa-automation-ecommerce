@@ -15,7 +15,7 @@ test.describe('Products API', () => {
     });
   });
 
-  test('POST productsList tidak didukung', async ({ request }) => {
+  test('@regression POST productsList tidak didukung', async ({ request }) => {
     test.info().annotations.push({ type: 'issue', description: 'BUG-01: HTTP status 200, bukan 405' });
     const res = await request.post('/api/productsList');
     const body = JSON.parse(await res.text());
@@ -23,7 +23,7 @@ test.describe('Products API', () => {
     expect(body.responseCode).toBe(405);
   });
 
-  test('searchProduct menemukan produk yang diambil dari daftar produk', async ({ request }) => {
+  test('@regression searchProduct menemukan produk yang diambil dari daftar produk', async ({ request }) => {
     const list = JSON.parse(await (await request.get('/api/productsList')).text());
     const target = list.products[0];
     const keyword = target.name.split(' ')[0]; 
@@ -36,7 +36,7 @@ test.describe('Products API', () => {
     expect(body.products.map((p: { id: number }) => p.id)).toContain(target.id);
   });
 
-  test('verifyLogin menolak akun yang tidak terdaftar', async ({ request }) => {
+  test('@regression verifyLogin menolak akun yang tidak terdaftar', async ({ request }) => {
     const res = await request.post('/api/verifyLogin', {
       form: { email: 'tidak.ada@example.com', password: 'salah' },
     });

@@ -30,3 +30,4 @@
 - Hasil: run ulang --repeat-each=3 dengan 2 worker lulus 60 dari 60 tanpa retry terpakai (sebelumnya 56 dari 60 dengan 6 worker); waktu total naik dari 2,1 menit menjadi 3,0 menit
 - Trade-off: eksekusi lebih lama; retry bisa menutupi masalah nyata, jadi test yang lulus setelah retry tetap dilaporkan sebagai flaky
 - Bukti: docs/evidence/site-overload.png
+- Kejadian lanjutan (26 Des 2026): checkout Firefox gagal sekali di halaman /payment karena situs overload, lalu lulus saat retry. Bukti: docs/evidence/payment-overload.png
