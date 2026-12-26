@@ -14,3 +14,7 @@
 | TC-10 | API | POST /api/productsList | Ditolak sebagai metode tidak didukung | regression | products.api.spec.ts | Lulus (lihat BUG-01) |
 | TC-11 | API | POST /api/searchProduct | Produk target ada di hasil | regression | products.api.spec.ts | Lulus |
 | TC-12 | API | POST /api/verifyLogin akun tidak terdaftar | Ditolak (404 di body) | regression | products.api.spec.ts | Lulus |
+| TC-13 | Registrasi | Registrasi dengan email yang sudah terdaftar | Muncul pesan email sudah ada | regression | register-negative.spec.ts | Lulus |
+| TC-14 | Registrasi | Submit signup dengan field wajib kosong | Form tidak terkirim | regression | register-negative.spec.ts | Lulus |
+| TC-15 | Keranjang | Tambah produk dengan kuantitas 3 | Total sama dengan harga dikali kuantitas | regression | cart.spec.ts | Lulus |
+| TC-16 | Keranjang | Hapus produk dari keranjang | Baris produk hilang | regression | cart.spec.ts | Lulus |

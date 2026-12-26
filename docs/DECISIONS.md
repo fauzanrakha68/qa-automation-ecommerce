@@ -28,6 +28,8 @@
 - Penyebab: trace dan screenshot dari keempat kegagalan menampilkan halaman "This website is under heavy load (queue full)" dari situs; tidak ada kegagalan yang berasal dari selector, assertion, atau fitur
 - Keputusan: worker dibatasi (2 lokal, 1 di CI), retry ditambah (1 lokal, 2 di CI), actionTimeout 10 detik
 - Hasil: run ulang --repeat-each=3 dengan 2 worker lulus 60 dari 60 tanpa retry terpakai (sebelumnya 56 dari 60 dengan 6 worker); waktu total naik dari 2,1 menit menjadi 3,0 menit
-- Trade-off: eksekusi lebih lama; retry bisa menutupi masalah nyata, jadi test yang lulus setelah retry tetap dilaporkan sebagai flaky
-- Bukti: docs/evidence/site-overload.png
+- Trade-off: data sulit ditebak saat debugging, jadi untuk test yang memakai fixture user, email akun dicatat sebagai anotasi di laporan
+- Bukti: screenshot run awal tidak tersimpan; kejadian serupa tercatat di bawah
 - Kejadian lanjutan (26 Des 2026): checkout Firefox gagal sekali di halaman /payment karena situs overload, lalu lulus saat retry. Bukti: docs/evidence/payment-overload.png
+- Kejadian lanjutan (26 Des 2026): test keranjang di Firefox gagal sekali karena GET /add_to_cart/1 dibalas 503, lalu lulus saat retry. Bukti: docs/evidence/add-to-cart-503.png
+- Run 26 Des 2026 dengan 16 skenario (84 eksekusi, 2 worker): 82 lulus langsung, 2 flaky di Firefox, 0 gagal, 4,2 menit. Penyebab: halaman overload saat login (docs/evidence/login-overload.png) dan Cloudflare error 520 saat logout (docs/evidence/logout-520.png)
